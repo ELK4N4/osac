@@ -18,6 +18,8 @@ import {
   navigationRoleAllowed,
   useExtensions,
 } from '@osac/extensions';
+import { AuditRecords } from '@osac/types';
+import { usePermissions } from '@osac/ui-components/hooks/use-permissions';
 import { useSession } from '@osac/ui-components/hooks/use-session';
 import { useTranslation } from '@osac/ui-components/hooks/useTranslation';
 
@@ -46,12 +48,13 @@ const ShellNavItem = ({ item }: { item: NavLink }) => {
 
 export const ShellSidebar = () => {
   const { role, enabledServices } = useSession();
+  const { allowed: auditAllowed } = usePermissions(AuditRecords, 'list');
   const { t } = useTranslation();
   const [navSectionExtensions] = useExtensions(isNavSectionExtension);
   const [navLinkExtensions] = useExtensions(isNavLinkExtension);
 
   const navRows = React.useMemo(() => {
-    const rows = navRowsForRole(role, t, enabledServices);
+    const rows = navRowsForRole(role, t, enabledServices, auditAllowed);
     const pluginSections = new Map<string, NavSection>();
 
     navSectionExtensions.forEach((extension) => {
@@ -93,7 +96,7 @@ export const ShellSidebar = () => {
     });
 
     return rows.filter((row) => !isNavSection(row) || row.children.length > 0);
-  }, [role, t, enabledServices, navSectionExtensions, navLinkExtensions]);
+  }, [role, t, enabledServices, auditAllowed, navSectionExtensions, navLinkExtensions]);
 
   return (
     <PageSidebar>

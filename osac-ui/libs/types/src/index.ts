@@ -47,6 +47,9 @@ export * from './osac/public/v1/nat_gateways_service_pb.js'
 export * from './osac/public/v1/event_type_pb.js'
 export * from './osac/public/v1/events_service_pb.js'
 
+export * from './osac/public/v1/audit_record_type_pb.js';
+export * from './osac/public/v1/audit_records_service_pb.js';
+
 export * from './osac/public/v1/capabilities_service_pb.js'
 export * from './osac/public/v1/authn_capabilities_type_pb.js'
 

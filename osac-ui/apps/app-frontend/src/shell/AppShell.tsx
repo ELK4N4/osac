@@ -6,6 +6,7 @@ import { isRoute, useExtensions } from '@osac/extensions';
 import { ServiceTier } from '@osac/types';
 import AddOnOperatorDetailsPage from '@osac/ui-components/components/AddOnOperator/AddOnOperatorDetailsPage';
 import AddOnOperatorsPage from '@osac/ui-components/components/AddOnOperator/AddOnOperatorsPage';
+import AuditPage from '@osac/ui-components/components/Audit/AuditPage';
 import BareMetalCatalogLaunchPage from '@osac/ui-components/components/BareMetalInstance/CreateWizard/BareMetalCatalogLaunchPage';
 import BareMetalInstanceCatalogItemDetailPage from '@osac/ui-components/components/BareMetalInstanceCatalogItem/Details/BareMetalInstanceCatalogItemDetailPage';
 import { BillingPage } from '@osac/ui-components/components/Billing/BillingPage';
@@ -80,6 +81,14 @@ export const AppShell = ({ logout }: { logout: () => Promise<void> }) => {
       }
     >
       <Routes>
+        <Route
+          path="/audit"
+          element={
+            <ShellRoute>
+              <AuditPage />
+            </ShellRoute>
+          }
+        />
         <Route
           path="/catalog"
           element={

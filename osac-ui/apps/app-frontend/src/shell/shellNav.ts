@@ -46,7 +46,10 @@ const getIdpLinks = (t: TFunction): NavRow[] => [
 
 const getIdpManagerNav = (t: TFunction): NavRow[] => [...getIdpLinks(t), getSecretsNav(t)];
 
-const getAdminNav = (t: TFunction): NavRow[] => [
+const getAuditLinks = (t: TFunction, allowed: boolean): NavLink[] =>
+  allowed ? [{ kind: 'link', id: 'audit', label: t('Audit'), path: '/audit' }] : [];
+
+const getAdminNav = (t: TFunction, auditAllowed: boolean): NavRow[] => [
   getCatalogNav(t),
   {
     kind: 'section',
@@ -56,6 +59,7 @@ const getAdminNav = (t: TFunction): NavRow[] => [
       { kind: 'link', id: 'tenant', label: t('Tenants'), path: '/admin/tenants' },
       { kind: 'link', id: 'quotas', label: t('Quotas'), path: '/admin/quotas' },
       { kind: 'link', id: 'billing', label: t('Billing'), path: '/admin/billing' },
+      ...getAuditLinks(t, auditAllowed),
     ],
   },
   {
@@ -115,13 +119,16 @@ const getAdminNav = (t: TFunction): NavRow[] => [
   getSecretsNav(t),
 ];
 
-const getTenantAdminNav = (t: TFunction): NavRow[] => [
+const getTenantAdminNav = (t: TFunction, auditAllowed: boolean): NavRow[] => [
   ...getBaseNav(t),
   {
     kind: 'section',
     id: 'nav-administration',
     label: t('Administration'),
-    children: [{ kind: 'link', id: 'quotas', label: t('Quotas'), path: '/quotas' }],
+    children: [
+      { kind: 'link', id: 'quotas', label: t('Quotas'), path: '/quotas' },
+      ...getAuditLinks(t, auditAllowed),
+    ],
   },
   getStorageNav(t),
   ...getIdpLinks(t),
@@ -242,15 +249,16 @@ export const navRowsForRole = (
   role: UserRole,
   t: TFunction,
   enabledServices: readonly ServiceTier[],
+  auditAllowed = false,
 ): NavRow[] => {
   let rows: NavRow[];
 
   if (role === 'admin') {
-    rows = getAdminNav(t);
+    rows = getAdminNav(t, auditAllowed);
   } else if (role === 'tenant-idp-manager') {
     rows = getIdpManagerNav(t);
   } else if (role === 'tenant-admin') {
-    rows = getTenantAdminNav(t);
+    rows = getTenantAdminNav(t, auditAllowed);
   } else {
     // 'tenant-user'
     rows = [...getBaseNav(t), getNetworkNav(t), getSecretsNav(t)];
